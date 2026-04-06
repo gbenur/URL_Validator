@@ -99,3 +99,18 @@ jobs:
           name: all-reports-${{ github.run_number }}
           path: ./reports/
           retention-days: 90
+
+      - name: ⬇️ Download All Artifacts
+        if: success()
+        uses: actions/download-artifact@v4
+        with:
+          path: ./downloaded-artifacts
+          pattern: '*'
+
+      - name: 📂 List Downloaded Artifacts
+        if: success()
+        run: |
+          echo "========================================="
+          echo "  DOWNLOADED ARTIFACTS"
+          echo "========================================="
+          find ./downloaded-artifacts -type f -exec ls -lh {} \;
