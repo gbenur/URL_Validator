@@ -39,7 +39,8 @@ async function main() {
     const textReport = generateTextReport(report);
     console.log(textReport);
 
-    const reportPath = path.join(opts.outputDir, `report-${Date.now()}.txt`);
+    const sponsorSlug = opts.sponsor.replace(/[\s\/\\&.]+/g, '_');
+    const reportPath = path.join(opts.outputDir, `report-${sponsorSlug}-${Date.now()}.txt`);
     fs.writeFileSync(reportPath, textReport);
     console.log(`\n✅ Report saved to: ${reportPath}\n`);
 
